@@ -14,7 +14,11 @@ const https = require("https");
 // ============================================================
 const app = express();
 app.use(express.json());
-const PORT = process.env.PORT || 3000;
+const PORT = parseInt(
+  process.env.PORT ||
+    (process.env.FLY_APP_NAME || process.env.FLY_MACHINE_ID ? "8080" : "3000"),
+  10
+);
 
 // Bot state tracking
 let botState = {
@@ -1542,6 +1546,21 @@ if (require.main === module) {
       addLog(`[Server] HTTP server error: ${err.message} `);
     }
   });
+
+  // Dual-port listening for Fly.io compatibility:
+  // If primary port is 3000, also bind to 8080 (Fly's default internal_port)
+  // If primary port is 8080, also bind to 3000 (standard dev/dashboard port)
+  const secondaryPort = PORT === 8080 ? 3000 : 8080;
+  try {
+    const secondaryServer = app.listen(secondaryPort, "0.0.0.0", () => {
+      addLog(`[Server] Secondary listener active on port ${secondaryPort} `);
+    });
+    secondaryServer.on("error", (err) => {
+      if (err.code !== "EADDRINUSE") {
+        addLog(`[Server] Secondary port ${secondaryPort} notice: ${err.message} `);
+      }
+    });
+  } catch (_) {}
 }
 
 // FIX: only one definition of formatUptime
