@@ -1,10 +1,12 @@
-# fly.toml app configuration file for minecraft-afk-pro
+# fly.toml app configuration file generated for minecraft-afk-pro-fhrkrg on 2026-12-06T22:13:34Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 
-app = 'minecraft-afk-pro'
+app = 'minecraft-afk-pro-fhrkrg'
 primary_region = 'iad'
 
 [build]
-
 [env]
   PORT = '8080'
 
@@ -17,6 +19,6 @@ primary_region = 'iad'
   processes = ['app']
 
 [[vm]]
-  memory = '1gb'
+  memory = '256mb'
   cpu_kind = 'shared'
   cpus = 1
