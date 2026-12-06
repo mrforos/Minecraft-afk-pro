@@ -1,0 +1,21 @@
+{
+  "name": "minecraft-afk-pro",
+  "version": "1.0.0",
+  "description": "Minecraft built it dream it lifetime",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "build": "echo 'No build required'",
+    "test": "node --check index.js"
+  },
+  "author": "Extreme",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.1",
+    "minecraft-data": "^3.103.0",
+    "mineflayer": "^4.34.0",
+    "mineflayer-pathfinder": "^2.1.1",
+    "serverless-http": "^4.0.0"
+  }
+}
